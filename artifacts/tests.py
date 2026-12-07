@@ -357,6 +357,15 @@ class PageTests(Base):
         self.assertEqual(r.status_code, 302)
         self.assertIn(reverse("artifacts:signin"), r["Location"])
 
+    def test_sign_out_from_account_menu(self):
+        r = self.client.get(reverse("artifacts:library"))
+        self.assertContains(r, reverse("artifacts:signout"))
+        self.client.get(reverse("artifacts:signout"))          # a GET does not sign out
+        self.assertEqual(self.client.get(reverse("artifacts:library")).status_code, 200)
+        self.client.post(reverse("artifacts:signout"))
+        r = self.client.get(reverse("artifacts:library"))
+        self.assertIn(reverse("artifacts:signin"), r["Location"])
+
     def test_start_creates_org_and_ways(self):
         User = get_user_model()
         u = User.objects.create_user("new", "new@example.org", "pw-123456789")

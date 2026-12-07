@@ -58,6 +58,9 @@
     {% if chrome.orgs %}<div class="orgs"><h3>Switch organization</h3><ul class="menu">
       {% for o in chrome.orgs %}<li><a href="{% url 'artifacts:switch_org' o.pk %}"{% if o.pk == org.pk %} aria-current="true"{% endif %}><span>{{ o.name }}</span></a></li>{% endfor %}
     </ul></div>{% endif %}
+    {% if not org.demo_copy %}<form method="post" action="{% url 'artifacts:signout' %}" class="signout">{% csrf_token %}
+      <ul class="menu"><li><button type="submit">{% ic "out" %}<span>Sign out</span></button></li></ul>
+    </form>{% endif %}
   </div>
 </dialog>
 {% endif %}

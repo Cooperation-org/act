@@ -102,6 +102,9 @@ p { margin: var(--s2) 0 var(--s3); }
 dialog#account .menu { list-style: none; margin: 0; padding: 0; }
 dialog#account .menu a { display: flex; align-items: center; gap: var(--s3); min-height: 3.25rem; padding: 0 var(--s2); color: var(--ink); text-decoration: none; border-radius: var(--radius); }
 dialog#account .menu a:hover { background: var(--accent-soft); }
+dialog#account .menu button { display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: 3.25rem; padding: 0 var(--s2); color: var(--ink); font: inherit; background: none; border: 0; border-radius: var(--radius); cursor: pointer; text-align: left; }
+dialog#account .menu button:hover { background: var(--accent-soft); }
+dialog#account .signout { margin-top: var(--s3); border-top: 1px solid var(--rule); padding-top: var(--s2); }
 dialog#account .menu .ic { color: var(--ink-3); }
 dialog#account .menu .count { margin-left: auto; color: var(--ink-3); font: 500 var(--t-foot) var(--mono); }
 dialog#account .orgs { margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--rule); }

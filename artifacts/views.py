@@ -94,6 +94,15 @@ def signin(request):
 
 
 @never_cache
+def signout(request):
+    """Sign out from the account menu. POST only, so a stray link or prefetch cannot sign anyone out."""
+    from django.contrib.auth import logout
+    if request.method == "POST":
+        logout(request)
+    return redirect("artifacts:home")
+
+
+@never_cache
 def demo_open(request):
     """The live demo: your own copy of the sample org, no sign-in needed."""
     sample = demo.sample_org()
